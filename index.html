@@ -3,437 +3,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFFEFF">
+<meta name="theme-color" content="#FCEDF4">
 <title>koolovermp3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Dancing+Script:wght@500..700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE  soft, a little girly-planner, grey ink on pink paper
-   IDEA   a "love ID card" + a planner list + an iMessage thread, laid on rose wallpaper
-   PICTURE the pink ID card holding the live counter
-   COLOUR sampled from the references: #FCEDF4 card, #747476 outline, #D1D1D1 chat, #FEE4EF bubble
-   TYPE   Instrument Serif (Hello, / To-do feel), Poppins for everything small
-   LAYOUT one phone column; card → list → chat; wider screens just centre it */
-:root{color-scheme:light;
-  --paper:#FFFEFF;--blush:#FCEDF4;--blush2:#F6E6F0;--bubble:#FEE4EF;--bow:#F4B6CF;--bowdeep:#E58FB0;
-  --line:#747476;--grey:#757577;--soft:#B4B0B1;--ink:#1E1E1E;--chat:#D1D1D1;--bar:#F0F0F0;--head:#F9F9F9;--frame:#CFCED3;
-  --serif:"Instrument Serif","Didot",Georgia,serif;--sans:"Poppins",-apple-system,system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.26,1)}
+/* VOICE  playful, soft, a Y2K girl's desktop
+   IDEA   an old pink computer: pick his outfit, then the desktop opens itself
+   PICTURE the dress-up window, then the counter window with him in it
+   COLOUR the site's own: #FCEDF4 blush, #FEE4EF bubble, #F4B6CF / #E58FB0 pinks, #747476 grey ink
+   TYPE   Poppins UI, Instrument Serif numbers, Dancing Script name
+   LAYOUT fixed desktop: menu bar, heart icons left, folders right, windows, dock */
+:root{color-scheme:light;--blush:#FCEDF4;--bubble:#FEE4EF;--bow:#F4B6CF;--deep:#E58FB0;--line:#747476;--grey:#757577;--soft:#B4B0B1;
+  --frame:#D9C8D0;--paper:#FFFEFF;--ink:#4d4a4c;--chat:#D1D1D1;
+  --sans:"Poppins",-apple-system,system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--ease:cubic-bezier(.22,.8,.26,1)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--paper);color:var(--grey);font:400 15px/1.45 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-.wall{position:fixed;inset:0;background:url(bg-soft.jpg) center/cover var(--paper);z-index:-1}
-main{max-width:470px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 30px) max(18px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 36px) max(18px,env(safe-area-inset-left))}
-.in{opacity:0;transform:translateY(12px);animation:rise .8s var(--ease) forwards}
-@keyframes rise{to{opacity:1;transform:none}}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font:400 14px/1.4 var(--sans);color:var(--ink);background:#f7dfe9;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.os{position:fixed;inset:0;background:linear-gradient(rgba(252,237,244,.35),rgba(244,182,207,.25)),url(bg-soft.jpg) center/cover}
 
-/* header — like "Hello, M .ϑϱ." */
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:22px}
-.hi{margin:0 0 4px 8px;font:600 clamp(44px,13vw,58px)/1.05 "Dancing Script","Snell Roundhand",cursive;color:var(--grey);letter-spacing:0}
-.hb{position:relative;display:inline-block;padding:6px 26px 12px;border-radius:999px;background:linear-gradient(#FEE4EF,#FFFEFF 50%,#FEE4EF);
-  border:1px solid #EBD3DD;box-shadow:0 8px 18px -12px rgba(117,117,119,.55)}
-.hb::after{content:"";position:absolute;left:-9px;bottom:0;width:22px;height:20px;transform:scaleX(-1);
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpath d='M0 0 L8 0 C8 9 13 16 22 19 C12 20.5 4 18 0 14Z' fill='%23FEE4EF'/%3E%3C/svg%3E") no-repeat}
-.date{margin-top:10px!important}
-.hi .deco{font:400 .42em/1 var(--sans);vertical-align:.2em;margin-left:.15em;letter-spacing:1px}
-.date{margin:6px 0 0;font:500 17px/1.2 var(--sans);color:#6F6F71}
-.welcome{margin:4px 0 0;font:italic 400 18px/1.2 var(--serif);color:var(--grey)}
-.beat{width:34px;height:34px;flex:none;margin-top:10px;color:var(--bowdeep);animation:beat 1.6s ease-in-out infinite}
-@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.15)}28%{transform:scale(1)}42%{transform:scale(1.1)}60%{transform:scale(1)}}
+/* menu bar */
+.menubar{position:fixed;top:0;left:0;right:0;height:calc(30px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,254,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(217,200,208,.8);z-index:5;font-size:13px}
+.mb-l,.mb-r{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.mb-l b{font:600 19px/1 "Dancing Script",cursive;color:var(--line)}
+.logo{width:16px;height:16px;color:var(--deep)}
+.np{color:var(--deep);font-weight:500;max-width:34vw;overflow:hidden;text-overflow:ellipsis}
 
-/* outlined pink box */
-.box{background:var(--blush);border:1.5px solid var(--line);border-radius:22px}
-.white{background:rgba(255,254,255,.94)}
+/* desktop icons */
+.icons{position:fixed;top:calc(44px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:10px;z-index:2}
+.icons.left{left:max(6px,env(safe-area-inset-left))}.icons.right{right:max(6px,env(safe-area-inset-right))}
+.icon{width:84px;border:0;background:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:12px}
+.icon:active{background:rgba(255,254,255,.45)}
+.hicon{width:56px;height:52px;filter:drop-shadow(0 3px 4px rgba(185,120,140,.3))}
+.icon span{font:500 11.5px/1.2 var(--sans);color:var(--ink);text-shadow:0 1px 2px #fff,0 0 6px #fff}
 
-/* ID card */
-.card{padding:18px 16px 16px;position:relative}
-.card-top{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px}
-.pic{position:relative}
-.photo{border:1.5px solid #5f5f61;height:132px;background:#d9d6d8 url(photo2.jpg) center/cover;position:relative;overflow:hidden}
-.photo .vert{position:absolute;right:5px;top:5px;font:400 8px/1 var(--sans);color:#6b6b6d;letter-spacing:.5px;white-space:nowrap;background:rgba(255,254,255,.72);padding:3px 5px;border-radius:6px}
-.barcode{display:flex;align-items:stretch;height:30px;gap:0;margin-top:8px}
-.barcode i{display:block;background:#5f5f61;height:100%}
-.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;align-content:start;padding-top:2px}
-.f small{display:block;font:300 10.5px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.3px;color:#75666D}
-.f b{display:block;font:500 16px/1.25 var(--sans);color:#6D676B;margin-top:2px;white-space:nowrap}
-.dash{border:0;border-top:1.5px dashed #8a8a8c;margin:16px 2px 12px;opacity:.8}
-.count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
-.u small{display:block;font:300 10.5px/1 var(--sans);text-transform:uppercase;letter-spacing:.3px;color:#75666D}
-.u b{display:block;font:400 clamp(36px,11vw,46px)/1.05 var(--serif);color:#6D676B;font-variant-numeric:tabular-nums}
-.u.sec b{color:var(--bowdeep)}
-.counting .u b{color:#8f8a8d}
-.tag{margin:14px 0 0;display:flex;align-items:center;gap:8px;font:italic 400 18px/1.2 var(--serif);color:var(--grey)}
-.tag svg{width:16px;height:16px;color:var(--bowdeep);animation:beat 1.6s ease-in-out infinite}
+/* dock */
+.dock{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:6px 10px;border-radius:22px;z-index:3;
+  background:rgba(255,254,255,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 24px -12px rgba(117,117,119,.6)}
+.dk{border:0;background:none;padding:2px;transition:transform .25s var(--ease)}
+.dk:hover{transform:translateY(-6px) scale(1.12)}
+.dk .hicon{width:42px;height:40px}
 
-/* celebration pill */
-.day-pill{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;padding:10px 16px;border-radius:999px;
-  font:500 15px/1 var(--sans);color:#6D676B}
-.day-pill svg{width:15px;height:15px;color:var(--bowdeep)}
-.card.celebrate{box-shadow:0 0 0 5px rgba(244,182,207,.35)}
+/* windows */
+.win{position:fixed;display:flex;flex-direction:column;background:#FBF4F7;border:1px solid var(--frame);border-radius:12px;overflow:hidden;
+  box-shadow:0 22px 44px -20px rgba(117,90,100,.55),0 2px 6px rgba(117,90,100,.15);max-height:calc(100svh - 120px);animation:pop .35s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
+.w-counter{width:min(440px,calc(100vw - 16px))}.w-date{width:min(330px,calc(100vw - 16px))}.w-chat{width:min(380px,calc(100vw - 16px))}
+.w-notes{width:190px}.w-music{width:min(300px,calc(100vw - 16px))}.w-closet{width:min(680px,calc(100vw - 12px));max-height:calc(100svh - 50px)}
+.win.max{left:6px!important;top:calc(36px + env(safe-area-inset-top))!important;width:calc(100vw - 12px)!important;max-height:calc(100svh - 110px)}
+.bar{height:30px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;cursor:grab;touch-action:none;
+  background:linear-gradient(#FFFEFF,#F4E3EA);border-bottom:1px solid var(--frame)}
+.bar:active{cursor:grabbing}
+.ttl{font:500 13px/1 var(--sans);color:var(--grey);white-space:nowrap}
+.dots{position:absolute;left:10px;top:0;bottom:0;display:flex;align-items:center;gap:7px}
+.dot{width:13px;height:13px;border-radius:50%;border:0;padding:0;box-shadow:inset 0 -1px 2px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.7);position:relative}
+.dot::after{content:"";position:absolute;inset:-8px}
+.red{background:#F18FA6}.yel{background:#F6CF8B}.grn{background:#A8DDB5}
+.wbody{overflow:auto;-webkit-overflow-scrolling:touch;flex:1}
 
-/* list — like the To-do rows */
-.list-head{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
-.list-head h2{margin:0;font:400 40px/1 var(--serif);color:var(--grey);letter-spacing:-.3px}
-.chip{border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;font:500 15px/1 var(--sans);color:#2a2a2c;background:#F8FAFC}
-.rows{display:flex;flex-direction:column;gap:12px}
-.row{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;align-items:center;gap:12px;padding:14px 14px 14px 12px;border-radius:20px}
-.row .ico{width:46px;height:46px}
-.row h3{margin:0;font:500 16px/1.3 var(--sans);color:var(--ink)}
-.row p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0 0;font:400 13.5px/1.3 var(--sans);color:var(--grey)}
-.row p span{color:var(--soft)}
-.tick{width:36px;height:36px;border:1.5px solid var(--line);border-radius:7px;display:grid;place-items:center}
-.tick svg{width:20px;height:20px;color:var(--bowdeep)}
+/* buttons */
+.btn{border:1px solid var(--soft);background:linear-gradient(#FFFEFF,#F2EDEF);border-radius:999px;padding:8px 16px;font:500 13.5px/1 var(--sans);color:#3d3b3c;min-height:36px;white-space:nowrap}
+.btn.pink{background:linear-gradient(#FAD3E2,#F4B6CF);border-color:#E3A0BA;color:#7a3f55}
+.btn.small{min-height:30px;padding:6px 12px;font-size:12px}
+.btn:disabled{opacity:.45}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px}
 
-/* iMessage */
-.title-bubble{margin:32px 0 16px;display:flex;justify-content:flex-end;padding-right:8px}
-.title-bubble span{position:relative;display:inline-block;padding:11px 20px;border-radius:22px;background:linear-gradient(#FEE4EF,#FFFEFF 50%,#FEE4EF);
-  border:1px solid #EBD3DD;font:500 19px/1.2 -apple-system,BlinkMacSystemFont,var(--sans);color:#1E1E1E;box-shadow:0 6px 14px -10px rgba(117,117,119,.5)}
-.title-bubble span::after{content:"";position:absolute;right:-9px;bottom:0;width:22px;height:20px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpath d='M0 0 L8 0 C8 9 13 16 22 19 C12 20.5 4 18 0 14Z' fill='%23FEE4EF'/%3E%3C/svg%3E") no-repeat}
-.phone{border:1.5px solid var(--frame);border-radius:14px;overflow:hidden;background:var(--chat);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.phone:focus-visible{outline:2px solid var(--bowdeep);outline-offset:4px}
-.ph-top{background:var(--head);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 12px}
-.ph-top .back{width:20px;height:28px;color:#9E9E9E}
-.ph-top .who{display:flex;flex-direction:column;align-items:center;gap:2px;font:400 11px/1 var(--sans);color:var(--grey)}
-.avatar{width:42px;height:42px;border-radius:50%;background:#838383;display:grid;place-items:center}
-.avatar svg{width:18px;height:18px;color:#FFFEFF}
-.thread{min-height:420px;padding:20px 14px 14px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+/* dress-up */
+.picker{display:grid;grid-template-columns:minmax(0,1fr)}
+.stage{display:flex;justify-content:center;align-items:flex-end;height:clamp(230px,42svh,440px);background:linear-gradient(#FEE4EF,#F7C9DA);margin:10px 10px 0;border:1px solid #EBC6D4;border-radius:10px;overflow:hidden}
+.doll{position:relative;height:100%;aspect-ratio:1087/1447}
+.doll img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
+.doll .body{left:0;top:0;width:100%;height:100%}
+.doll.shod .body{clip-path:inset(0 0 7.5% 0)}
+.layer{height:auto;animation:wear .3s var(--ease)}
+@keyframes wear{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.closet{padding:8px 10px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.thumbs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid #E6D5DD;background:var(--paper);border-radius:999px;padding:6px 12px;font:500 12.5px/1 var(--sans);color:var(--grey);position:relative}
+.tab.on{background:var(--bow);border-color:#E3A0BA;color:#6a3a4c}
+.tab.has::after{content:"";position:absolute;top:2px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--deep)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:none}
+.thumb{flex:none;width:76px;height:76px;border:1px solid #E6D5DD;background:var(--paper);border-radius:12px;padding:6px;scroll-snap-align:start;position:relative;transition:transform .2s var(--ease)}
+.thumb img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.thumb.on{border:2px solid var(--deep);box-shadow:0 0 0 3px rgba(244,182,207,.45)}
+.thumb.on::after{content:"♡";position:absolute;top:-7px;right:-5px;width:18px;height:18px;border-radius:50%;background:var(--deep);color:#fff;font-size:11px;line-height:18px;text-align:center}
+.thumb:active{transform:scale(.94)}
+.hint{margin:2px 0 0;font-size:11.5px;color:var(--grey);text-align:center}
+@media(min-width:700px){
+  .picker{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto}
+  .stage{height:min(460px,calc(100svh - 190px));margin:12px 0 0 12px}
+  .closet{padding:12px 12px 0;display:flex;flex-direction:column;min-height:0;max-height:min(460px,calc(100svh - 190px))}
+  .tabs{flex-wrap:wrap;overflow:visible}
+  .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow-y:auto;overflow-x:hidden;flex:1}
+  .thumb{width:auto;height:84px}
+  .actions{grid-column:1/-1}
+}
+
+/* counter */
+.counter{padding:12px}
+.pill{margin:0 0 10px;display:flex;justify-content:center;align-items:center;gap:6px;padding:8px;border-radius:999px;background:var(--bubble);border:1px solid #EBC6D4;font-weight:500;color:#7a3f55}
+.pill svg{width:14px;height:14px;color:var(--deep)}
+.ct-grid{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center}
+.mini-doll{height:190px;display:flex;justify-content:center;align-items:flex-end;background:linear-gradient(#FEE4EF,#F7C9DA);border-radius:10px;border:1px solid #EBC6D4;overflow:hidden}
+.cap{margin:0 0 6px;font:italic 400 16px/1.2 var(--serif);color:var(--grey)}
+.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.u{background:var(--paper);border:1px solid #EBD3DD;border-radius:10px;padding:6px 2px 5px;text-align:center}
+.u b{display:block;font:400 clamp(26px,8vw,34px)/1 var(--serif);color:#5f5a5d;font-variant-numeric:tabular-nums}
+.u small{font-size:10.5px;color:var(--grey)}
+.u.sec b{color:var(--deep)}
+.still{margin:8px 0 0;display:flex;align-items:center;gap:6px;font:italic 400 16px/1.2 var(--serif);color:var(--grey)}
+.beat{width:14px;height:14px;color:var(--deep);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.2)}28%{transform:scale(1)}42%{transform:scale(1.12)}60%{transform:scale(1)}}
+.since{margin:2px 0 0;font:600 16px/1.2 "Dancing Script",cursive;color:var(--deep)}
+.next{margin:4px 0 0;font-size:11.5px;color:var(--grey)}
+
+/* calendar */
+.cal{padding:12px 12px 0}
+.cal-q{margin:0 0 8px;text-align:center;font:italic 400 19px/1.2 var(--serif);color:var(--grey)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px}
+.cal-head span{font-weight:500;text-transform:capitalize}
+.nav{width:34px;height:34px;border-radius:50%;border:1px solid #E6D5DD;background:var(--paper);font-size:16px;line-height:1}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.dow{font-size:11px;color:var(--soft);padding:2px 0}
+.day{aspect-ratio:1;border:0;border-radius:50%;background:none;font-size:13.5px}
+.day.on{background:var(--deep);color:#fff;font-weight:600}
+.day:disabled{color:#d6cfd2}
+.cal-pick{margin:8px 0 0;text-align:center;font:600 18px/1 "Dancing Script",cursive;color:var(--deep);text-transform:capitalize}
+
+/* messages */
+.chat{display:flex;flex-direction:column}
+.thread{background:var(--chat);height:min(360px,46svh);overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
 .stamp{align-self:center;font:500 11px/1 var(--sans);color:#8a8a8c;margin-bottom:4px}
-.b{position:relative;max-width:78%;padding:10px 15px;border-radius:20px;font:400 15.5px/1.35 -apple-system,BlinkMacSystemFont,var(--sans);color:#1E1E1E;
-  animation:pop .45s var(--ease) both}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.b{position:relative;max-width:80%;padding:9px 14px;border-radius:19px;font:400 14.5px/1.35 -apple-system,BlinkMacSystemFont,var(--sans);color:#1E1E1E;animation:pop .4s var(--ease) both}
 .b.them{align-self:flex-start;background:#FFFEFF;margin-left:6px}
 .b.me{align-self:flex-end;margin-right:6px;background:linear-gradient(#FEE4EF,#FFFEFF 50%,#FEE4EF)}
-.b::before,.b::after{content:"";position:absolute;bottom:0;height:20px}
-.b.them::before{left:-7px;width:20px;background:#FFFEFF;border-bottom-right-radius:16px 14px}
-.b.them::after{left:-26px;width:26px;background:var(--chat);border-bottom-right-radius:10px}
-.b.me::before{right:-7px;width:20px;background:#FEE4EF;border-bottom-left-radius:16px 14px}
-.b.me::after{right:-26px;width:26px;background:var(--chat);border-bottom-left-radius:10px}
-.read{align-self:flex-end;font:500 11px/1 var(--sans);color:#8a8a8c;margin:-4px 8px 0 0;animation:pop .4s ease both}
-.typing{align-self:flex-start;margin-left:6px;background:#FFFEFF;border-radius:18px;padding:12px 14px;display:flex;gap:5px;animation:pop .3s ease both}
+.b::before,.b::after{content:"";position:absolute;bottom:0;height:18px}
+.b.them::before{left:-7px;width:18px;background:#FFFEFF;border-bottom-right-radius:15px 13px}
+.b.them::after{left:-24px;width:24px;background:var(--chat);border-bottom-right-radius:10px}
+.b.me::before{right:-7px;width:18px;background:#FEE4EF;border-bottom-left-radius:15px 13px}
+.b.me::after{right:-24px;width:24px;background:var(--chat);border-bottom-left-radius:10px}
+.read{align-self:flex-end;font:500 11px/1 var(--sans);color:#8a8a8c;margin-right:8px}
+.typing{align-self:flex-start;margin-left:6px;background:#FFFEFF;border-radius:18px;padding:11px 13px;display:flex;gap:5px}
+.typing.mine{align-self:flex-end;margin:0 6px 0 0;background:#FEE4EF}
 .typing i{width:7px;height:7px;border-radius:50%;background:#a9a9ab;animation:dot 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-.typing.mine{align-self:flex-end;margin:0 6px 0 0;background:#FEE4EF}
 @keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
-.ph-bar{background:var(--bar);border-top:1px solid #e2e2e4;display:flex;align-items:center;gap:10px;padding:10px 12px}
-.ph-bar svg{width:26px;height:26px;color:#8d9096;flex:none}
-.ph-bar .field{flex:1;background:#FFFEFF;border:1px solid #e4e4e6;border-radius:999px;padding:9px 14px;font:400 14px/1 var(--sans);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.again{display:block;text-align:center;margin-top:10px;font:400 12.5px/1 var(--sans);color:var(--grey)}
+.ph-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#F0F0F0;border-top:1px solid #e2e2e4}
+.field{flex:1;background:var(--paper);border:1px solid #e4e4e6;border-radius:999px;padding:8px 12px;color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.floaty{position:fixed;bottom:-20px;pointer-events:none;z-index:1;animation:floatUp linear forwards}
-@keyframes floatUp{0%{transform:translate(0,0) scale(.7);opacity:0}12%{opacity:.8}100%{transform:translate(var(--dx),-105vh) scale(1);opacity:0}}
-footer{margin-top:34px;text-align:center;font:italic 400 17px/1 var(--serif);color:var(--grey)}
+/* notepad */
+.notes{padding:8px 14px 12px;background:repeating-linear-gradient(var(--paper) 0 27px,#EBD3DD 27px 28px);font:400 13px/28px var(--sans);color:var(--grey)}
+.notes p{margin:0}.notes .h{color:var(--deep)}
 
-@media(max-width:360px){.card-top{grid-template-columns:88px minmax(0,1fr);gap:12px}.photo{height:118px}.f b{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.in{opacity:1;transform:none}.floaty{display:none}}
+/* music */
+.music{padding:12px}
+.track{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center}
+.cd{width:78px;height:78px;border-radius:10px;background:linear-gradient(135deg,#FAD3E2,#F4B6CF);display:grid;place-items:center;border:1px solid #E3A0BA}
+.cd span{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff 0 7px,#F4B6CF 8px 10px,transparent 11px),conic-gradient(from 30deg,#fde7ef,#f9d3e1,#fff,#f6c3d6,#fde7ef);box-shadow:inset 0 0 0 1px rgba(229,143,176,.5)}
+.cd.spin span{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.meta b{display:block;font-weight:600;color:#3d3b3c}
+.meta small{display:block;color:var(--grey);font-size:12px}
+.time{margin-top:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:#F4D9E3;margin:8px 0 2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--deep);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--deep);border:2px solid #fff}
+.controls{display:flex;align-items:center;gap:8px;margin-top:10px}
+.round{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid #E6D5DD;background:linear-gradient(#FFFEFF,#F6E9EE);font-size:12px;color:var(--grey)}
+.round.big{width:44px;height:44px;background:linear-gradient(#FAD3E2,#F4B6CF);border-color:#E3A0BA;color:#7a3f55}
+.vol{flex:1;margin:0 0 0 6px}
+
+/* auto mouse */
+.cursor{position:fixed;left:0;top:0;width:26px;height:30px;margin:-3px 0 0 -3px;z-index:9999;pointer-events:none;transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.3,1);filter:drop-shadow(0 2px 3px rgba(117,90,100,.45))}
+.cursor svg{width:100%;height:100%;transition:transform .12s}
+.cursor.click svg{transform:scale(.82)}
+.cursor.click::after{content:"";position:absolute;left:-10px;top:-10px;width:26px;height:26px;border-radius:50%;border:2px solid var(--deep);animation:ring .4s ease-out forwards}
+@keyframes ring{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.5)}}
+
+@media(max-width:699px){
+  .icon{width:70px}.hicon{width:46px;height:43px}.icon span{font-size:10.5px}
+  .icons{gap:4px}.hide-s{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<div class="wall" aria-hidden="true"></div>
 <div id="root"></div>
-
+<script>window.WARDROBE={"slots":[{"id":"pants","z":2,"label":"bottoms"},{"id":"shoes","z":4,"label":"shoes"},{"id":"belt","z":3,"label":"belt"},{"id":"top","z":5,"label":"tops"},{"id":"outer","z":6,"label":"jackets"},{"id":"neck","z":7,"label":"necklaces"},{"id":"watch","z":8,"label":"watch"},{"id":"bag","z":8,"label":"bags"},{"id":"face","z":9,"label":"mask"},{"id":"eyes","z":10,"label":"glasses"},{"id":"ears","z":10,"label":"earrings"},{"id":"head","z":11,"label":"hats"},{"id":"phones","z":12,"label":"headphones"},{"id":"hand","z":12,"label":"in his hand"}],"items":[{"id":"pants01","slot":"pants","l":33.746,"t":39.115,"w":39.592},{"id":"pants02","slot":"pants","l":33.943,"t":39.115,"w":39.198},{"id":"pants03","slot":"pants","l":33.985,"t":39.115,"w":39.113},{"id":"pants04","slot":"pants","l":34.297,"t":39.115,"w":38.489},{"id":"pants05","slot":"pants","l":34.138,"t":39.115,"w":38.807},{"id":"pants06","slot":"pants","l":37.471,"t":39.115,"w":32.142},{"id":"pants07","slot":"pants","l":33.353,"t":39.115,"w":40.378},{"id":"pants08","slot":"pants","l":33.206,"t":39.115,"w":40.672},{"id":"pants09","slot":"pants","l":34.414,"t":39.115,"w":38.257},{"id":"pants10","slot":"pants","l":34.297,"t":39.115,"w":38.489},{"id":"pants11","slot":"pants","l":33.789,"t":39.115,"w":39.506},{"id":"pants12","slot":"pants","l":36.79,"t":39.115,"w":33.504},{"id":"shoe01","slot":"shoes","l":32.429,"t":71.677,"w":40.938},{"id":"shoe02","slot":"shoes","l":32.429,"t":66.838,"w":40.938},{"id":"shoe03","slot":"shoes","l":32.429,"t":80.058,"w":40.938},{"id":"shoe04","slot":"shoes","l":32.429,"t":77.933,"w":40.938},{"id":"shoe05","slot":"shoes","l":32.429,"t":74.458,"w":40.938},{"id":"shoe06","slot":"shoes","l":32.429,"t":76.745,"w":40.938},{"id":"shoe07","slot":"shoes","l":32.429,"t":79.793,"w":40.938},{"id":"shoe08","slot":"shoes","l":32.429,"t":77.904,"w":40.938},{"id":"shoe09","slot":"shoes","l":32.429,"t":77.526,"w":40.938},{"id":"shoe10","slot":"shoes","l":32.429,"t":78.347,"w":40.938},{"id":"shoe11","slot":"shoes","l":32.429,"t":78.783,"w":40.938},{"id":"shoe12","slot":"shoes","l":32.429,"t":82.764,"w":40.938},{"id":"top01","slot":"top","l":25.299,"t":13.131,"w":52.438},{"id":"top02","slot":"top","l":25.299,"t":13.131,"w":52.438},{"id":"top03","slot":"top","l":34.959,"t":12.992,"w":33.119},{"id":"top04","slot":"top","l":34.959,"t":12.992,"w":33.119},{"id":"top05","slot":"top","l":25.299,"t":13.131,"w":52.438},{"id":"top06","slot":"top","l":22.999,"t":12.44,"w":57.038},{"id":"top11","slot":"top","l":23.919,"t":12.785,"w":55.198},{"id":"top07","slot":"outer","l":22.079,"t":10.366,"w":58.878},{"id":"top08","slot":"outer","l":22.079,"t":10.366,"w":58.878},{"id":"top12","slot":"outer","l":25.759,"t":12.785,"w":51.518},{"id":"top13","slot":"outer","l":22.999,"t":12.44,"w":57.038},{"id":"acc13_01","slot":"belt","l":37.718,"t":39.115,"w":31.279},{"id":"acc01","slot":"neck","l":42.962,"t":13.131,"w":17.479},{"id":"acc02","slot":"neck","l":44.342,"t":12.992,"w":14.719},{"id":"acc03","slot":"neck","l":42.042,"t":13.131,"w":19.319},{"id":"acc04","slot":"neck","l":44.342,"t":12.992,"w":14.719},{"id":"acc12","slot":"watch","l":34.683,"t":44.229,"w":6.44},{"id":"acc16","slot":"bag","l":19.779,"t":44.229,"w":21.159},{"id":"acc17","slot":"bag","l":55.658,"t":22.806,"w":23.919},{"id":"acc15","slot":"face","l":44.02,"t":7.602,"w":16.099},{"id":"acc14_01","slot":"eyes","l":44.48,"t":6.082,"w":15.179},{"id":"acc14_02","slot":"eyes","l":44.48,"t":5.943,"w":15.179},{"id":"acc05","slot":"ears","l":56.946,"t":9.537,"w":3.128},{"id":"acc06","slot":"ears","l":56.946,"t":9.537,"w":3.128},{"id":"acc07","slot":"ears","l":56.946,"t":9.675,"w":3.128},{"id":"acc13_02","slot":"head","l":43.514,"t":-0.415,"w":19.319},{"id":"acc13_03","slot":"head","l":42.778,"t":-0.276,"w":22.079},{"id":"acc20","slot":"phones","l":42.64,"t":-0.276,"w":18.859},{"id":"acc22","slot":"hand","l":37.534,"t":48.376,"w":5.888},{"id":"acc19","slot":"hand","l":36.799,"t":50.449,"w":7.36},{"id":"acc18","slot":"hand","l":37.259,"t":48.376,"w":6.44}]};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
-<script>
-{
-const { useState, useEffect, useRef } = React;
-const html = htm.bind(React.createElement);
-
-/* ── time ─────────────────────────────────────────
-   Starts 00:00, 3 May 2021, Muscat (UTC+4, no DST) — the same instant everywhere.
-   Calendar maths runs on Muscat wall-clock time. */
-const OFFSET_MS = 4 * 3600 * 1000;
-const DAY = 864e5;
-const START = Date.UTC(2021, 4, 3) - OFFSET_MS;
-const wall = ms => new Date(ms + OFFSET_MS);              // read with getUTC*
-const muscatMidnight = (y, m, d) => Date.UTC(y, m, d) - OFFSET_MS;
-
-function elapsed(nowMs) {
-  const s = wall(START), n = wall(nowMs);
-  let y = n.getUTCFullYear() - s.getUTCFullYear(), mo = n.getUTCMonth() - s.getUTCMonth(), d = n.getUTCDate() - s.getUTCDate();
-  let h = n.getUTCHours() - s.getUTCHours(), mi = n.getUTCMinutes() - s.getUTCMinutes(), se = n.getUTCSeconds() - s.getUTCSeconds();
-  if (se < 0) { se += 60; mi--; }
-  if (mi < 0) { mi += 60; h--; }
-  if (h < 0) { h += 24; d--; }
-  if (d < 0) { d += new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), 0)).getUTCDate(); mo--; }
-  if (mo < 0) { mo += 12; y--; }
-  return { y, mo, d, h, mi, se };
-}
-
-const reduceMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-/* 3 May → "N years today", any other 3rd → "N months today". #anniversary / #monthsary preview them. */
-function occasion(nowMs) {
-  const n = wall(nowMs), t = elapsed(nowMs), h = location.hash;
-  const years = y => (y === 1 ? '1 year today' : y + ' years today');
-  const months = m => (m === 1 ? '1 month today' : m + ' months today');
-  if (h === '#anniversary') return { big: true, text: years(Math.max(1, t.y)) };
-  if (h === '#monthsary') return { big: false, text: months(t.y * 12 + t.mo) };
-  if (nowMs < START || n.getUTCDate() !== 3) return null;
-  if (n.getUTCMonth() === 4 && t.y > 0) return { big: true, text: years(t.y) };
-  if (t.y * 12 + t.mo > 0) return { big: false, text: months(t.y * 12 + t.mo) };
-  return null;
-}
-
-/* the next 3rd of a month, and the next 3 May, counted from today in Muscat */
-function upcoming(nowMs) {
-  const n = wall(nowMs), Y = n.getUTCFullYear(), M = n.getUTCMonth(), D = n.getUTCDate();
-  const today = muscatMidnight(Y, M, D);
-  const nextMonthly = D <= 3 ? muscatMidnight(Y, M, 3) : muscatMidnight(Y, M + 1, 3);
-  let nextYearly = muscatMidnight(Y, 4, 3);
-  if (nextYearly < today) nextYearly = muscatMidnight(Y + 1, 4, 3);
-  const t = elapsed(nowMs);
-  const mm = wall(nextMonthly), months = (mm.getUTCFullYear() - 2021) * 12 + (mm.getUTCMonth() - 4);
-  return {
-    monthly: { at: nextMonthly, days: Math.round((nextMonthly - today) / DAY), n: months },
-    yearly: { at: nextYearly, days: Math.round((nextYearly - today) / DAY), n: wall(nextYearly).getUTCFullYear() - 2021 },
-  };
-}
-
-const fmtDay = ms => new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Muscat', weekday: 'long', month: 'long', day: 'numeric' }).format(ms);
-const fmtShort = ms => new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Muscat', month: 'short', day: 'numeric', year: 'numeric' }).format(ms);
-const inDays = d => (d === 0 ? 'today ♡' : d === 1 ? 'tomorrow' : 'in ' + d + ' days');
-const pad = v => String(v).padStart(2, '0');
-
-function useNow() {
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => {
-    let t;
-    const tick0 = () => setNow(Date.now());
-    const tick = () => { setNow(Date.now()); t = setTimeout(tick, 1000 - (Date.now() % 1000) + 5); };
-    tick();
-    const wake = () => { if (!document.hidden) { clearTimeout(t); tick(); } };
-    document.addEventListener('visibilitychange', wake);
-    window.addEventListener('hashchange', tick0);
-    return () => { clearTimeout(t); document.removeEventListener('visibilitychange', wake); window.removeEventListener('hashchange', tick0); };
-  }, []);
-  return now;
-}
-
-/* numbers run up from zero once, then settle into the live count */
-function useIntro(ms, delay) {
-  const [p, setP] = useState(reduceMotion() ? 1 : 0);
-  useEffect(() => {
-    if (reduceMotion()) return;
-    const t0 = performance.now() + delay;
-    let r;
-    const f = t => { const k = Math.min(1, Math.max(0, (t - t0) / ms)); setP(k); if (k < 1) r = requestAnimationFrame(f); };
-    r = requestAnimationFrame(f);
-    return () => cancelAnimationFrame(r);
-  }, []);
-  return p;
-}
-
-/* ── drawings ─────────────────────────────────────── */
-const HEART = 'M12 20.6c-.3 0-.6-.1-.8-.3C6.4 16.4 3 13.4 3 9.6 3 7 5 5 7.5 5c1.7 0 3.4.9 4.5 2.4C13.1 5.9 14.8 5 16.5 5 19 5 21 7 21 9.6c0 3.8-3.4 6.8-8.2 10.7-.2.2-.5.3-.8.3z';
-const Heart = ({ cls = '', fill = 'currentColor' }) => html`<svg class=${cls} viewBox="0 0 24 24" aria-hidden="true"><path fill=${fill} d=${HEART}/></svg>`;
-const HeartLine = ({ cls = '' }) => html`<svg class=${cls} viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d=${HEART}/></svg>`;
-
-const Bow = ({ cls = '', id = 'b' }) => html`
-  <svg class=${cls} viewBox="0 0 80 64" aria-hidden="true">
-    <defs>
-      <linearGradient id=${id + 'l'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAD3E2"/><stop offset="1" stop-color="#EF9DBE"/></linearGradient>
-      <linearGradient id=${id + 't'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6B5CE"/><stop offset="1" stop-color="#E88BB0"/></linearGradient>
-    </defs>
-    <path d="M37 28 27 58l7-3 4 6 3-31zM43 28l10 30-7-3-4 6-3-31z" fill=${'url(#' + id + 't)'}/>
-    <path d="M40 26C30 8 8 4 6 18c-2 13 18 16 34 8z" fill=${'url(#' + id + 'l)'}/>
-    <path d="M40 26C50 8 72 4 74 18c2 13-18 16-34 8z" fill=${'url(#' + id + 'l)'}/>
-    <path d="M14 16c4-5 12-3 18 4" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <path d="M66 16c-4-5-12-3-18 4" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <rect x="34" y="18" width="12" height="15" rx="5" fill="#EC9ABB"/><rect x="36" y="20" width="4" height="6" rx="2" fill="#fff" fill-opacity=".6"/>
-  </svg>`;
-
-const Envelope = ({ cls }) => html`
-  <svg class=${cls} viewBox="0 0 48 48" aria-hidden="true">
-    <rect x="5" y="12" width="38" height="26" rx="5" fill="#FCEDF4" stroke="#B8B5B8" stroke-width="2"/>
-    <path d="M6 14l18 13 18-13" fill="none" stroke="#B8B5B8" stroke-width="2" stroke-linejoin="round"/>
-    <path fill="#E58FB0" transform="translate(17 19) scale(.58)" d=${HEART}/>
-  </svg>`;
-
-const Cake = ({ cls }) => html`
-  <svg class=${cls} viewBox="0 0 48 48" aria-hidden="true">
-    <rect x="9" y="22" width="30" height="16" rx="4" fill="#FFFEFF" stroke="#B8B5B8" stroke-width="2"/>
-    <path d="M9 28c4 3 7-2 10 0s6 3 10 0 7-2 10 0" fill="none" stroke="#F4B6CF" stroke-width="3" stroke-linecap="round"/>
-    <path d="M24 10v10" stroke="#B8B5B8" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M24 4c3 3 2 6 0 6s-3-3 0-6z" fill="#E58FB0"/>
-  </svg>`;
-
-/* barcode for 20210503 — fixed bar widths so it never changes */
-const BARS = '2113121131221312113122113121213112132112'.split('').map(Number);
-const Barcode = () => html`<div class="barcode" aria-hidden="true">${BARS.map((w, i) =>
-  html`<i key=${i} style=${{ width: (i % 2 ? w * 1.15 : w * 1.25) + 'px', background: i % 2 ? 'transparent' : '#5f5f61' }}></i>`)}</div>`;
-
-/* ── sections ─────────────────────────────────────── */
-function Header({ now }) {
-  return html`
-    <header class="top in">
-      <div>
-        <h1 class="hi"><span class="hb">aleenkoo</span></h1>
-        <p class="date">${fmtDay(now)}</p>
-        <p class="welcome">welcome to my little world ♡</p>
-      </div>
-      <${Heart} cls="beat" />
-    </header>`;
-}
-
-function IdCard({ now, celebrate }) {
-  const real = elapsed(now);
-  const p = useIntro(1700, 450);
-  const e = 1 - Math.pow(1 - p, 3);
-  const t = p < 1 ? Object.fromEntries(Object.entries(real).map(([k, v]) => [k, Math.round(v * e)])) : real;
-  const units = [['years', t.y], ['months', t.mo], ['days', t.d], ['hours', pad(t.h)], ['minutes', pad(t.mi)], ['seconds', pad(t.se)]];
-  return html`
-    <section class=${'box card in' + (p < 1 ? ' counting' : '') + (celebrate ? ' celebrate' : '')}
-      style=${{ animationDelay: '.15s' }} aria-label="time since may 3, 2021">
-      <div class="card-top">
-        <div class="pic">
-          <div class="photo" role="img" aria-label="a kitten and a bunny cuddling">
-            <span class="vert">늘 사랑해 ♡ 2021</span>
-          </div>
-          <${Barcode} />
-        </div>
-        <div class="fields">
-          <div class="f"><small>name</small><b>Aleenkoo</b></div>
-          <div class="f"><small>since</small><b>2021-05-03</b></div>
-          <div class="f"><small>status</small><b>♡ in love</b></div>
-          <div class="f"><small>level</small><b>${real.y + 1}</b></div>
-        </div>
-      </div>
-      <hr class="dash" />
-      <div class="count">
-        ${units.map(([l, v]) => html`<div key=${l} class=${'u' + (l === 'seconds' ? ' sec' : '')}><small>${l}</small><b>${v}</b></div>`)}
-      </div>
-      <p class="tag">a little love, counted in seconds. <${Heart} /></p>
-    </section>`;
-}
-
-function Log({ now }) {
-  const u = upcoming(now);
-  const rows = [
-    { ico: html`<${Bow} cls="ico" id="r1" />`, title: 'the day it all started', sub: 'day one ♡', when: 'May 3, 2021', done: true },
-    { ico: html`<${Envelope} cls="ico" />`, title: (u.monthly.n) + ' months together', sub: inDays(u.monthly.days), when: fmtShort(u.monthly.at), done: u.monthly.days === 0 },
-    { ico: html`<${Cake} cls="ico" />`, title: (u.yearly.n === 1 ? '1 year' : u.yearly.n + ' years') + ' of him', sub: inDays(u.yearly.days), when: fmtShort(u.yearly.at), done: u.yearly.days === 0 },
-  ];
-  return html`
-    <section class="in" style=${{ animationDelay: '.35s' }}>
-      <div class="list-head"><h2>Love log</h2><span class="chip">still counting</span></div>
-      <div class="rows">
-        ${rows.map((r, i) => html`
-          <div key=${i} class="box white row">
-            ${r.ico}
-            <div><h3>${r.title}</h3><p>${r.sub} | <span>${r.when}</span></p></div>
-            <div class="tick" role="img" aria-label=${r.done ? 'done' : 'not yet'}>${r.done ? html`<${Heart} />` : null}</div>
-          </div>`)}
-      </div>
-    </section>`;
-}
-
-const LONG = t => t.y + (t.y === 1 ? ' year, ' : ' years, ') + t.mo + (t.mo === 1 ? ' month, ' : ' months, ') + t.d + (t.d === 1 ? ' day' : ' days');
-const MSGS = [
-  { who: 'them', text: () => 'it all started on may 3, 2021 ♡' },
-  { who: 'me', lang: 'fr', text: () => 'Ce ne sont pas des jours ni des secondes ordinaires que je vis avec mon bien-aimé… ce sont des jours qui auraient pu être lourds, et il les a sauvés.' },
-  { who: 'them', text: () => 'so how long has it been?' },
-  { who: 'me', text: () => LONG(elapsed(Date.now())) + '… and still counting ♡' },
-  { who: 'them', text: () => 'do you still love him the same?' },
-  { who: 'me', text: () => 'no… a little more every second ♡' },
-];
-
-/* each message: typing dots, then the bubble. step = how many have arrived */
-function Chat() {
-  const ref = useRef(null);
-  const [shown, setShown] = useState([]);       // [{who,text,lang}]
-  const [typing, setTyping] = useState(null);   // 'them' | 'me' | null
-  const [run, setRun] = useState(0);
-  const done = shown.length === MSGS.length && !typing;
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (reduceMotion() || !('IntersectionObserver' in window)) {
-      setShown(MSGS.map(m => ({ who: m.who, lang: m.lang, text: m.text() }))); return;
-    }
-    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { setRun(r => r || 1); io.disconnect(); } }, { threshold: .3 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!run) return;
-    setShown([]); setTyping(null);
-    const ts = []; let at = 300;
-    MSGS.forEach((m, i) => {
-      const typeFor = Math.min(2200, 700 + m.text().length * 12);
-      ts.push(setTimeout(() => setTyping(m.who), at));
-      at += typeFor;
-      ts.push(setTimeout(() => { setTyping(null); setShown(list => [...list, { who: m.who, lang: m.lang, text: m.text() }]); }, at));
-      at += 650;
-    });
-    return () => ts.forEach(clearTimeout);
-  }, [run]);
-  const again = () => { if (!reduceMotion()) setRun(r => r + 1); };
-  return html`
-    <section class="in" style=${{ animationDelay: '.5s' }}>
-      <h2 class="title-bubble"><span>a little message ♡</span></h2>
-      <div class="phone" ref=${ref} role="button" tabIndex="0" aria-label="play the conversation again"
-        onClick=${again} onKeyDown=${e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); again(); } }}>
-        <div class="ph-top">
-          <svg class="back" viewBox="0 0 20 28" aria-hidden="true"><path d="M15 3 4 14l11 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="who"><div class="avatar"><${Heart} /></div></div>
-        </div>
-        <div class="thread" aria-live="polite">
-          <span class="stamp">Mon, 3 May 2021</span>
-          ${shown.map((m, i) => html`<div key=${run + '-' + i} class=${'b ' + m.who} lang=${m.lang || 'en'}>${m.text}</div>`)}
-          ${typing && html`<div class=${'typing' + (typing === 'me' ? ' mine' : '')}><i></i><i></i><i></i></div>`}
-          ${done && shown.length > 0 && html`<span class="read">Read · still counting ♡</span>`}
-        </div>
-        <div class="ph-bar" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M16.5 7.5 9 15a2.1 2.1 0 0 0 3 3l7.8-7.8a4.2 4.2 0 0 0-6-6L5.6 12.4a6.3 6.3 0 0 0 9 9L20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span class="field">still counting, still loving…</span>
-          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </div>
-      </div>
-      <span class="again">${done ? 'tap the chat to read it again' : '\u00a0'}</span>
-    </section>`;
-}
-
-function FloatingHearts({ party }) {
-  const [hearts, setHearts] = useState([]);
-  const id = useRef(0);
-  useEffect(() => {
-    if (reduceMotion()) return;
-    const tones = ['#F4B6CF', '#E58FB0', '#FCEDF4'];
-    let t;
-    const spawn = () => {
-      const h = { id: id.current++, left: 6 + Math.random() * 88, size: 10 + Math.random() * (party ? 14 : 9),
-        dur: 9 + Math.random() * 6, dx: (Math.random() * 60 - 30) + 'px', color: party ? tones[id.current % 3] : tones[0] };
-      setHearts(list => [...list.slice(party ? -16 : -6), h]);
-      t = setTimeout(spawn, party ? 450 + Math.random() * 700 : 2800 + Math.random() * 3400);
-    };
-    t = setTimeout(spawn, party ? 900 : 2000);
-    return () => clearTimeout(t);
-  }, [party]);
-  return hearts.map(h => html`
-    <div key=${h.id} class="floaty" style=${{ left: h.left + '%', width: h.size + 'px', animationDuration: h.dur + 's', '--dx': h.dx, color: h.color }}>
-      <${Heart} />
-    </div>`);
-}
-
-function App() {
-  const now = useNow();
-  const occ = occasion(now);
-  return html`
-    <main>
-      <${Header} now=${now} />
-      ${occ && html`<p class="box day-pill in" role="status">${occ.text} <${Heart} /></p>`}
-      <${IdCard} now=${now} celebrate=${!!occ} />
-      <${Log} now=${now} />
-      <${Chat} />
-      <footer>still counting, still loving.<br/><small style=${{ fontSize: "15px", opacity: .8 }}>since 03.05.2021 ♡</small></footer>
-      <${FloatingHearts} party=${!!(occ && occ.big)} />
-    </main>`;
-}
-
-ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
