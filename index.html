@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFEFF">
+<title>koolovermp3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Dancing+Script:wght@500..700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  soft, a little girly-planner, grey ink on pink paper
+   IDEA   a "love ID card" + a planner list + an iMessage thread, laid on rose wallpaper
+   PICTURE the pink ID card holding the live counter
+   COLOUR sampled from the references: #FCEDF4 card, #747476 outline, #D1D1D1 chat, #FEE4EF bubble
+   TYPE   Instrument Serif (Hello, / To-do feel), Poppins for everything small
+   LAYOUT one phone column; card → list → chat; wider screens just centre it */
+:root{color-scheme:light;
+  --paper:#FFFEFF;--blush:#FCEDF4;--blush2:#F6E6F0;--bubble:#FEE4EF;--bow:#F4B6CF;--bowdeep:#E58FB0;
+  --line:#747476;--grey:#757577;--soft:#B4B0B1;--ink:#1E1E1E;--chat:#D1D1D1;--bar:#F0F0F0;--head:#F9F9F9;--frame:#CFCED3;
+  --serif:"Instrument Serif","Didot",Georgia,serif;--sans:"Poppins",-apple-system,system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.26,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--grey);font:400 15px/1.45 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wall{position:fixed;inset:0;background:url(bg-soft.jpg) center/cover var(--paper);z-index:-1}
+main{max-width:470px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 30px) max(18px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 36px) max(18px,env(safe-area-inset-left))}
+.in{opacity:0;transform:translateY(12px);animation:rise .8s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* header — like "Hello, M .ϑϱ." */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:22px}
+.hi{margin:0 0 4px 8px;font:600 clamp(44px,13vw,58px)/1.05 "Dancing Script","Snell Roundhand",cursive;color:var(--grey);letter-spacing:0}
+.hb{position:relative;display:inline-block;padding:6px 26px 12px;border-radius:999px;background:linear-gradient(#FEE4EF,#FFFEFF 50%,#FEE4EF);
+  border:1px solid #EBD3DD;box-shadow:0 8px 18px -12px rgba(117,117,119,.55)}
+.hb::after{content:"";position:absolute;left:-9px;bottom:0;width:22px;height:20px;transform:scaleX(-1);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpath d='M0 0 L8 0 C8 9 13 16 22 19 C12 20.5 4 18 0 14Z' fill='%23FEE4EF'/%3E%3C/svg%3E") no-repeat}
+.date{margin-top:10px!important}
+.hi .deco{font:400 .42em/1 var(--sans);vertical-align:.2em;margin-left:.15em;letter-spacing:1px}
+.date{margin:6px 0 0;font:500 17px/1.2 var(--sans);color:#6F6F71}
+.welcome{margin:4px 0 0;font:italic 400 18px/1.2 var(--serif);color:var(--grey)}
+.beat{width:34px;height:34px;flex:none;margin-top:10px;color:var(--bowdeep);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.15)}28%{transform:scale(1)}42%{transform:scale(1.1)}60%{transform:scale(1)}}
+
+/* outlined pink box */
+.box{background:var(--blush);border:1.5px solid var(--line);border-radius:22px}
+.white{background:rgba(255,254,255,.94)}
+
+/* ID card */
+.card{padding:18px 16px 16px;position:relative}
+.card-top{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px}
+.pic{position:relative}
+.photo{border:1.5px solid #5f5f61;height:132px;background:#d9d6d8 url(photo2.jpg) center/cover;position:relative;overflow:hidden}
+.photo .vert{position:absolute;right:5px;top:5px;font:400 8px/1 var(--sans);color:#6b6b6d;letter-spacing:.5px;white-space:nowrap;background:rgba(255,254,255,.72);padding:3px 5px;border-radius:6px}
+.barcode{display:flex;align-items:stretch;height:30px;gap:0;margin-top:8px}
+.barcode i{display:block;background:#5f5f61;height:100%}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;align-content:start;padding-top:2px}
+.f small{display:block;font:300 10.5px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.3px;color:#75666D}
+.f b{display:block;font:500 16px/1.25 var(--sans);color:#6D676B;margin-top:2px;white-space:nowrap}
+.dash{border:0;border-top:1.5px dashed #8a8a8c;margin:16px 2px 12px;opacity:.8}
+.count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.u small{display:block;font:300 10.5px/1 var(--sans);text-transform:uppercase;letter-spacing:.3px;color:#75666D}
+.u b{display:block;font:400 clamp(36px,11vw,46px)/1.05 var(--serif);color:#6D676B;font-variant-numeric:tabular-nums}
+.u.sec b{color:var(--bowdeep)}
+.counting .u b{color:#8f8a8d}
+.tag{margin:14px 0 0;display:flex;align-items:center;gap:8px;font:italic 400 18px/1.2 var(--serif);color:var(--grey)}
+.tag svg{width:16px;height:16px;color:var(--bowdeep);animation:beat 1.6s ease-in-out infinite}
+
+/* celebration pill */
+.day-pill{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;padding:10px 16px;border-radius:999px;
+  font:500 15px/1 var(--sans);color:#6D676B}
+.day-pill svg{width:15px;height:15px;color:var(--bowdeep)}
+.card.celebrate{box-shadow:0 0 0 5px rgba(244,182,207,.35)}
+
+/* list — like the To-do rows */
+.list-head{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.list-head h2{margin:0;font:400 40px/1 var(--serif);color:var(--grey);letter-spacing:-.3px}
+.chip{border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;font:500 15px/1 var(--sans);color:#2a2a2c;background:#F8FAFC}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;align-items:center;gap:12px;padding:14px 14px 14px 12px;border-radius:20px}
+.row .ico{width:46px;height:46px}
+.row h3{margin:0;font:500 16px/1.3 var(--sans);color:var(--ink)}
+.row p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0 0;font:400 13.5px/1.3 var(--sans);color:var(--grey)}
+.row p span{color:var(--soft)}
+.tick{width:36px;height:36px;border:1.5px solid var(--line);border-radius:7px;display:grid;place-items:center}
+.tick svg{width:20px;height:20px;color:var(--bowdeep)}
+
+/* iMessage */
+.title-bubble{margin:32px 0 16px;display:flex;justify-content:flex-end;padding-right:8px}
+.title-bubble span{position:relative;display:inline-block;padding:11px 20px;border-radius:22px;background:linear-gradient(#FEE4EF,#FFFEFF 50%,#FEE4EF);
+  border:1px solid #EBD3DD;font:500 19px/1.2 -apple-system,BlinkMacSystemFont,var(--sans);color:#1E1E1E;box-shadow:0 6px 14px -10px rgba(117,117,119,.5)}
+.title-bubble span::after{content:"";position:absolute;right:-9px;bottom:0;width:22px;height:20px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpath d='M0 0 L8 0 C8 9 13 16 22 19 C12 20.5 4 18 0 14Z' fill='%23FEE4EF'/%3E%3C/svg%3E") no-repeat}
+.phone{border:1.5px solid var(--frame);border-radius:14px;overflow:hidden;background:var(--chat);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.phone:focus-visible{outline:2px solid var(--bowdeep);outline-offset:4px}
+.ph-top{background:var(--head);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 12px}
+.ph-top .back{width:20px;height:28px;color:#9E9E9E}
+.ph-top .who{display:flex;flex-direction:column;align-items:center;gap:2px;font:400 11px/1 var(--sans);color:var(--grey)}
+.avatar{width:42px;height:42px;border-radius:50%;background:#838383;display:grid;place-items:center}
+.avatar svg{width:18px;height:18px;color:#FFFEFF}
+.thread{min-height:420px;padding:20px 14px 14px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.stamp{align-self:center;font:500 11px/1 var(--sans);color:#8a8a8c;margin-bottom:4px}
+.b{position:relative;max-width:78%;padding:10px 15px;border-radius:20px;font:400 15.5px/1.35 -apple-system,BlinkMacSystemFont,var(--sans);color:#1E1E1E;
+  animation:pop .45s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.b.them{align-self:flex-start;background:#FFFEFF;margin-left:6px}
+.b.me{align-self:flex-end;margin-right:6px;background:linear-gradient(#FEE4EF,#FFFEFF 50%,#FEE4EF)}
+.b::before,.b::after{content:"";position:absolute;bottom:0;height:20px}
+.b.them::before{left:-7px;width:20px;background:#FFFEFF;border-bottom-right-radius:16px 14px}
+.b.them::after{left:-26px;width:26px;background:var(--chat);border-bottom-right-radius:10px}
+.b.me::before{right:-7px;width:20px;background:#FEE4EF;border-bottom-left-radius:16px 14px}
+.b.me::after{right:-26px;width:26px;background:var(--chat);border-bottom-left-radius:10px}
+.read{align-self:flex-end;font:500 11px/1 var(--sans);color:#8a8a8c;margin:-4px 8px 0 0;animation:pop .4s ease both}
+.typing{align-self:flex-start;margin-left:6px;background:#FFFEFF;border-radius:18px;padding:12px 14px;display:flex;gap:5px;animation:pop .3s ease both}
+.typing i{width:7px;height:7px;border-radius:50%;background:#a9a9ab;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.typing.mine{align-self:flex-end;margin:0 6px 0 0;background:#FEE4EF}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+.ph-bar{background:var(--bar);border-top:1px solid #e2e2e4;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ph-bar svg{width:26px;height:26px;color:#8d9096;flex:none}
+.ph-bar .field{flex:1;background:#FFFEFF;border:1px solid #e4e4e6;border-radius:999px;padding:9px 14px;font:400 14px/1 var(--sans);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.again{display:block;text-align:center;margin-top:10px;font:400 12.5px/1 var(--sans);color:var(--grey)}
+
+.floaty{position:fixed;bottom:-20px;pointer-events:none;z-index:1;animation:floatUp linear forwards}
+@keyframes floatUp{0%{transform:translate(0,0) scale(.7);opacity:0}12%{opacity:.8}100%{transform:translate(var(--dx),-105vh) scale(1);opacity:0}}
+footer{margin-top:34px;text-align:center;font:italic 400 17px/1 var(--serif);color:var(--grey)}
+
+@media(max-width:360px){.card-top{grid-template-columns:88px minmax(0,1fr);gap:12px}.photo{height:118px}.f b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.in{opacity:1;transform:none}.floaty{display:none}}
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"></div>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const { useState, useEffect, useRef } = React;
+const html = htm.bind(React.createElement);
+
+/* ── time ─────────────────────────────────────────
+   Starts 00:00, 3 May 2021, Muscat (UTC+4, no DST) — the same instant everywhere.
+   Calendar maths runs on Muscat wall-clock time. */
+const OFFSET_MS = 4 * 3600 * 1000;
+const DAY = 864e5;
+const START = Date.UTC(2021, 4, 3) - OFFSET_MS;
+const wall = ms => new Date(ms + OFFSET_MS);              // read with getUTC*
+const muscatMidnight = (y, m, d) => Date.UTC(y, m, d) - OFFSET_MS;
+
+function elapsed(nowMs) {
+  const s = wall(START), n = wall(nowMs);
+  let y = n.getUTCFullYear() - s.getUTCFullYear(), mo = n.getUTCMonth() - s.getUTCMonth(), d = n.getUTCDate() - s.getUTCDate();
+  let h = n.getUTCHours() - s.getUTCHours(), mi = n.getUTCMinutes() - s.getUTCMinutes(), se = n.getUTCSeconds() - s.getUTCSeconds();
+  if (se < 0) { se += 60; mi--; }
+  if (mi < 0) { mi += 60; h--; }
+  if (h < 0) { h += 24; d--; }
+  if (d < 0) { d += new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), 0)).getUTCDate(); mo--; }
+  if (mo < 0) { mo += 12; y--; }
+  return { y, mo, d, h, mi, se };
+}
+
+const reduceMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* 3 May → "N years today", any other 3rd → "N months today". #anniversary / #monthsary preview them. */
+function occasion(nowMs) {
+  const n = wall(nowMs), t = elapsed(nowMs), h = location.hash;
+  const years = y => (y === 1 ? '1 year today' : y + ' years today');
+  const months = m => (m === 1 ? '1 month today' : m + ' months today');
+  if (h === '#anniversary') return { big: true, text: years(Math.max(1, t.y)) };
+  if (h === '#monthsary') return { big: false, text: months(t.y * 12 + t.mo) };
+  if (nowMs < START || n.getUTCDate() !== 3) return null;
+  if (n.getUTCMonth() === 4 && t.y > 0) return { big: true, text: years(t.y) };
+  if (t.y * 12 + t.mo > 0) return { big: false, text: months(t.y * 12 + t.mo) };
+  return null;
+}
+
+/* the next 3rd of a month, and the next 3 May, counted from today in Muscat */
+function upcoming(nowMs) {
+  const n = wall(nowMs), Y = n.getUTCFullYear(), M = n.getUTCMonth(), D = n.getUTCDate();
+  const today = muscatMidnight(Y, M, D);
+  const nextMonthly = D <= 3 ? muscatMidnight(Y, M, 3) : muscatMidnight(Y, M + 1, 3);
+  let nextYearly = muscatMidnight(Y, 4, 3);
+  if (nextYearly < today) nextYearly = muscatMidnight(Y + 1, 4, 3);
+  const t = elapsed(nowMs);
+  const mm = wall(nextMonthly), months = (mm.getUTCFullYear() - 2021) * 12 + (mm.getUTCMonth() - 4);
+  return {
+    monthly: { at: nextMonthly, days: Math.round((nextMonthly - today) / DAY), n: months },
+    yearly: { at: nextYearly, days: Math.round((nextYearly - today) / DAY), n: wall(nextYearly).getUTCFullYear() - 2021 },
+  };
+}
+
+const fmtDay = ms => new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Muscat', weekday: 'long', month: 'long', day: 'numeric' }).format(ms);
+const fmtShort = ms => new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Muscat', month: 'short', day: 'numeric', year: 'numeric' }).format(ms);
+const inDays = d => (d === 0 ? 'today ♡' : d === 1 ? 'tomorrow' : 'in ' + d + ' days');
+const pad = v => String(v).padStart(2, '0');
+
+function useNow() {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    let t;
+    const tick0 = () => setNow(Date.now());
+    const tick = () => { setNow(Date.now()); t = setTimeout(tick, 1000 - (Date.now() % 1000) + 5); };
+    tick();
+    const wake = () => { if (!document.hidden) { clearTimeout(t); tick(); } };
+    document.addEventListener('visibilitychange', wake);
+    window.addEventListener('hashchange', tick0);
+    return () => { clearTimeout(t); document.removeEventListener('visibilitychange', wake); window.removeEventListener('hashchange', tick0); };
+  }, []);
+  return now;
+}
+
+/* numbers run up from zero once, then settle into the live count */
+function useIntro(ms, delay) {
+  const [p, setP] = useState(reduceMotion() ? 1 : 0);
+  useEffect(() => {
+    if (reduceMotion()) return;
+    const t0 = performance.now() + delay;
+    let r;
+    const f = t => { const k = Math.min(1, Math.max(0, (t - t0) / ms)); setP(k); if (k < 1) r = requestAnimationFrame(f); };
+    r = requestAnimationFrame(f);
+    return () => cancelAnimationFrame(r);
+  }, []);
+  return p;
+}
+
+/* ── drawings ─────────────────────────────────────── */
+const HEART = 'M12 20.6c-.3 0-.6-.1-.8-.3C6.4 16.4 3 13.4 3 9.6 3 7 5 5 7.5 5c1.7 0 3.4.9 4.5 2.4C13.1 5.9 14.8 5 16.5 5 19 5 21 7 21 9.6c0 3.8-3.4 6.8-8.2 10.7-.2.2-.5.3-.8.3z';
+const Heart = ({ cls = '', fill = 'currentColor' }) => html`<svg class=${cls} viewBox="0 0 24 24" aria-hidden="true"><path fill=${fill} d=${HEART}/></svg>`;
+const HeartLine = ({ cls = '' }) => html`<svg class=${cls} viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d=${HEART}/></svg>`;
+
+const Bow = ({ cls = '', id = 'b' }) => html`
+  <svg class=${cls} viewBox="0 0 80 64" aria-hidden="true">
+    <defs>
+      <linearGradient id=${id + 'l'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAD3E2"/><stop offset="1" stop-color="#EF9DBE"/></linearGradient>
+      <linearGradient id=${id + 't'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6B5CE"/><stop offset="1" stop-color="#E88BB0"/></linearGradient>
+    </defs>
+    <path d="M37 28 27 58l7-3 4 6 3-31zM43 28l10 30-7-3-4 6-3-31z" fill=${'url(#' + id + 't)'}/>
+    <path d="M40 26C30 8 8 4 6 18c-2 13 18 16 34 8z" fill=${'url(#' + id + 'l)'}/>
+    <path d="M40 26C50 8 72 4 74 18c2 13-18 16-34 8z" fill=${'url(#' + id + 'l)'}/>
+    <path d="M14 16c4-5 12-3 18 4" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M66 16c-4-5-12-3-18 4" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <rect x="34" y="18" width="12" height="15" rx="5" fill="#EC9ABB"/><rect x="36" y="20" width="4" height="6" rx="2" fill="#fff" fill-opacity=".6"/>
+  </svg>`;
+
+const Envelope = ({ cls }) => html`
+  <svg class=${cls} viewBox="0 0 48 48" aria-hidden="true">
+    <rect x="5" y="12" width="38" height="26" rx="5" fill="#FCEDF4" stroke="#B8B5B8" stroke-width="2"/>
+    <path d="M6 14l18 13 18-13" fill="none" stroke="#B8B5B8" stroke-width="2" stroke-linejoin="round"/>
+    <path fill="#E58FB0" transform="translate(17 19) scale(.58)" d=${HEART}/>
+  </svg>`;
+
+const Cake = ({ cls }) => html`
+  <svg class=${cls} viewBox="0 0 48 48" aria-hidden="true">
+    <rect x="9" y="22" width="30" height="16" rx="4" fill="#FFFEFF" stroke="#B8B5B8" stroke-width="2"/>
+    <path d="M9 28c4 3 7-2 10 0s6 3 10 0 7-2 10 0" fill="none" stroke="#F4B6CF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M24 10v10" stroke="#B8B5B8" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M24 4c3 3 2 6 0 6s-3-3 0-6z" fill="#E58FB0"/>
+  </svg>`;
+
+/* barcode for 20210503 — fixed bar widths so it never changes */
+const BARS = '2113121131221312113122113121213112132112'.split('').map(Number);
+const Barcode = () => html`<div class="barcode" aria-hidden="true">${BARS.map((w, i) =>
+  html`<i key=${i} style=${{ width: (i % 2 ? w * 1.15 : w * 1.25) + 'px', background: i % 2 ? 'transparent' : '#5f5f61' }}></i>`)}</div>`;
+
+/* ── sections ─────────────────────────────────────── */
+function Header({ now }) {
+  return html`
+    <header class="top in">
+      <div>
+        <h1 class="hi"><span class="hb">aleenkoo</span></h1>
+        <p class="date">${fmtDay(now)}</p>
+        <p class="welcome">welcome to my little world ♡</p>
+      </div>
+      <${Heart} cls="beat" />
+    </header>`;
+}
+
+function IdCard({ now, celebrate }) {
+  const real = elapsed(now);
+  const p = useIntro(1700, 450);
+  const e = 1 - Math.pow(1 - p, 3);
+  const t = p < 1 ? Object.fromEntries(Object.entries(real).map(([k, v]) => [k, Math.round(v * e)])) : real;
+  const units = [['years', t.y], ['months', t.mo], ['days', t.d], ['hours', pad(t.h)], ['minutes', pad(t.mi)], ['seconds', pad(t.se)]];
+  return html`
+    <section class=${'box card in' + (p < 1 ? ' counting' : '') + (celebrate ? ' celebrate' : '')}
+      style=${{ animationDelay: '.15s' }} aria-label="time since may 3, 2021">
+      <div class="card-top">
+        <div class="pic">
+          <div class="photo" role="img" aria-label="a kitten and a bunny cuddling">
+            <span class="vert">늘 사랑해 ♡ 2021</span>
+          </div>
+          <${Barcode} />
+        </div>
+        <div class="fields">
+          <div class="f"><small>name</small><b>Aleenkoo</b></div>
+          <div class="f"><small>since</small><b>2021-05-03</b></div>
+          <div class="f"><small>status</small><b>♡ in love</b></div>
+          <div class="f"><small>level</small><b>${real.y + 1}</b></div>
+        </div>
+      </div>
+      <hr class="dash" />
+      <div class="count">
+        ${units.map(([l, v]) => html`<div key=${l} class=${'u' + (l === 'seconds' ? ' sec' : '')}><small>${l}</small><b>${v}</b></div>`)}
+      </div>
+      <p class="tag">a little love, counted in seconds. <${Heart} /></p>
+    </section>`;
+}
+
+function Log({ now }) {
+  const u = upcoming(now);
+  const rows = [
+    { ico: html`<${Bow} cls="ico" id="r1" />`, title: 'the day it all started', sub: 'day one ♡', when: 'May 3, 2021', done: true },
+    { ico: html`<${Envelope} cls="ico" />`, title: (u.monthly.n) + ' months together', sub: inDays(u.monthly.days), when: fmtShort(u.monthly.at), done: u.monthly.days === 0 },
+    { ico: html`<${Cake} cls="ico" />`, title: (u.yearly.n === 1 ? '1 year' : u.yearly.n + ' years') + ' of him', sub: inDays(u.yearly.days), when: fmtShort(u.yearly.at), done: u.yearly.days === 0 },
+  ];
+  return html`
+    <section class="in" style=${{ animationDelay: '.35s' }}>
+      <div class="list-head"><h2>Love log</h2><span class="chip">still counting</span></div>
+      <div class="rows">
+        ${rows.map((r, i) => html`
+          <div key=${i} class="box white row">
+            ${r.ico}
+            <div><h3>${r.title}</h3><p>${r.sub} | <span>${r.when}</span></p></div>
+            <div class="tick" role="img" aria-label=${r.done ? 'done' : 'not yet'}>${r.done ? html`<${Heart} />` : null}</div>
+          </div>`)}
+      </div>
+    </section>`;
+}
+
+const LONG = t => t.y + (t.y === 1 ? ' year, ' : ' years, ') + t.mo + (t.mo === 1 ? ' month, ' : ' months, ') + t.d + (t.d === 1 ? ' day' : ' days');
+const MSGS = [
+  { who: 'them', text: () => 'it all started on may 3, 2021 ♡' },
+  { who: 'me', lang: 'fr', text: () => 'Ce ne sont pas des jours ni des secondes ordinaires que je vis avec mon bien-aimé… ce sont des jours qui auraient pu être lourds, et il les a sauvés.' },
+  { who: 'them', text: () => 'so how long has it been?' },
+  { who: 'me', text: () => LONG(elapsed(Date.now())) + '… and still counting ♡' },
+  { who: 'them', text: () => 'do you still love him the same?' },
+  { who: 'me', text: () => 'no… a little more every second ♡' },
+];
+
+/* each message: typing dots, then the bubble. step = how many have arrived */
+function Chat() {
+  const ref = useRef(null);
+  const [shown, setShown] = useState([]);       // [{who,text,lang}]
+  const [typing, setTyping] = useState(null);   // 'them' | 'me' | null
+  const [run, setRun] = useState(0);
+  const done = shown.length === MSGS.length && !typing;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (reduceMotion() || !('IntersectionObserver' in window)) {
+      setShown(MSGS.map(m => ({ who: m.who, lang: m.lang, text: m.text() }))); return;
+    }
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { setRun(r => r || 1); io.disconnect(); } }, { threshold: .3 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!run) return;
+    setShown([]); setTyping(null);
+    const ts = []; let at = 300;
+    MSGS.forEach((m, i) => {
+      const typeFor = Math.min(2200, 700 + m.text().length * 12);
+      ts.push(setTimeout(() => setTyping(m.who), at));
+      at += typeFor;
+      ts.push(setTimeout(() => { setTyping(null); setShown(list => [...list, { who: m.who, lang: m.lang, text: m.text() }]); }, at));
+      at += 650;
+    });
+    return () => ts.forEach(clearTimeout);
+  }, [run]);
+  const again = () => { if (!reduceMotion()) setRun(r => r + 1); };
+  return html`
+    <section class="in" style=${{ animationDelay: '.5s' }}>
+      <h2 class="title-bubble"><span>a little message ♡</span></h2>
+      <div class="phone" ref=${ref} role="button" tabIndex="0" aria-label="play the conversation again"
+        onClick=${again} onKeyDown=${e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); again(); } }}>
+        <div class="ph-top">
+          <svg class="back" viewBox="0 0 20 28" aria-hidden="true"><path d="M15 3 4 14l11 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="who"><div class="avatar"><${Heart} /></div></div>
+        </div>
+        <div class="thread" aria-live="polite">
+          <span class="stamp">Mon, 3 May 2021</span>
+          ${shown.map((m, i) => html`<div key=${run + '-' + i} class=${'b ' + m.who} lang=${m.lang || 'en'}>${m.text}</div>`)}
+          ${typing && html`<div class=${'typing' + (typing === 'me' ? ' mine' : '')}><i></i><i></i><i></i></div>`}
+          ${done && shown.length > 0 && html`<span class="read">Read · still counting ♡</span>`}
+        </div>
+        <div class="ph-bar" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M16.5 7.5 9 15a2.1 2.1 0 0 0 3 3l7.8-7.8a4.2 4.2 0 0 0-6-6L5.6 12.4a6.3 6.3 0 0 0 9 9L20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="field">still counting, still loving…</span>
+          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <span class="again">${done ? 'tap the chat to read it again' : '\u00a0'}</span>
+    </section>`;
+}
+
+function FloatingHearts({ party }) {
+  const [hearts, setHearts] = useState([]);
+  const id = useRef(0);
+  useEffect(() => {
+    if (reduceMotion()) return;
+    const tones = ['#F4B6CF', '#E58FB0', '#FCEDF4'];
+    let t;
+    const spawn = () => {
+      const h = { id: id.current++, left: 6 + Math.random() * 88, size: 10 + Math.random() * (party ? 14 : 9),
+        dur: 9 + Math.random() * 6, dx: (Math.random() * 60 - 30) + 'px', color: party ? tones[id.current % 3] : tones[0] };
+      setHearts(list => [...list.slice(party ? -16 : -6), h]);
+      t = setTimeout(spawn, party ? 450 + Math.random() * 700 : 2800 + Math.random() * 3400);
+    };
+    t = setTimeout(spawn, party ? 900 : 2000);
+    return () => clearTimeout(t);
+  }, [party]);
+  return hearts.map(h => html`
+    <div key=${h.id} class="floaty" style=${{ left: h.left + '%', width: h.size + 'px', animationDuration: h.dur + 's', '--dx': h.dx, color: h.color }}>
+      <${Heart} />
+    </div>`);
+}
+
+function App() {
+  const now = useNow();
+  const occ = occasion(now);
+  return html`
+    <main>
+      <${Header} now=${now} />
+      ${occ && html`<p class="box day-pill in" role="status">${occ.text} <${Heart} /></p>`}
+      <${IdCard} now=${now} celebrate=${!!occ} />
+      <${Log} now=${now} />
+      <${Chat} />
+      <footer>still counting, still loving.<br/><small style=${{ fontSize: "15px", opacity: .8 }}>since 03.05.2021 ♡</small></footer>
+      <${FloatingHearts} party=${!!(occ && occ.big)} />
+    </main>`;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
+}
+</script>
+</body>
+</html>
