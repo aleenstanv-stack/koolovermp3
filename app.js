@@ -64,67 +64,42 @@ function useNow() {
   return now;
 }
 
-/* ── wardrobe ─────────────────────────────────────────────── */
-const W = window.WARDROBE;
-const SLOT = Object.fromEntries(W.slots.map(s => [s.id, s]));
-const ITEM = Object.fromEntries(W.items.map(i => [i.id, i]));
-const TABS = ['top', 'outer', 'pants', 'shoes', 'head', 'eyes', 'face', 'neck', 'ears', 'phones', 'watch', 'belt', 'bag', 'hand'];
-const DEFAULT_FIT = { top: 'top02', pants: 'pants03', shoes: 'shoe03' };
-const NAMES = {
-  top01: 'white logo tee', top02: 'black logo tee', top03: 'white tank', top04: 'black tank', top05: 'washed star tee', top06: 'grey half-zip', top11: 'white shirt',
-  top07: 'black puffer', top08: 'washed zip hoodie', top12: 'black coat', top13: 'denim jacket',
-  pants01: 'light wash jeans', pants02: 'black ripped jeans', pants03: 'black cargo jeans', pants04: 'khaki cargos', pants05: 'black pleated trousers', pants06: 'washed black jeans',
-  pants07: 'grey wide jeans', pants08: 'black wide jeans', pants09: 'faded grey jeans', pants10: 'black stitch cargos', pants11: 'grey cargo jeans', pants12: 'black jogger cargos',
-  shoe01: 'chelsea boots', shoe02: 'lace-up boots', shoe03: 'panda sneakers', shoe04: 'black runners', shoe05: 'work boots', shoe06: 'platform derbies',
-  shoe07: 'grey runners', shoe08: 'leather derbies', shoe09: 'high-top canvas', shoe10: 'chunky trainers', shoe11: 'black low-tops', shoe12: 'slides',
-  acc13_01: 'leather belt', acc01: 'padlock chain', acc02: 'bar pendant', acc03: 'chunky chain', acc04: 'star pendant', acc12: 'silver watch',
-  acc16: 'backpack', acc17: 'crossbody bag', acc15: 'black mask', acc14_01: 'sunglasses', acc14_02: 'glasses',
-  acc05: 'silver hoop', acc06: 'twist hoop', acc07: 'cross stud', acc13_02: 'beanie', acc13_03: 'cap', acc20: 'headphones',
-  acc22: 'phone', acc19: 'earbuds', acc18: 'cologne',
-};
+/* ── looks ─────────────────────────────────────────────── */
+const LOOKS = [
+  { id: 'blue', name: 'blue shirt' },
+  { id: 'camel', name: 'camel coat' },
+  { id: 'mocha', name: 'mocha coat' },
+  { id: 'noir', name: 'all black' },
+  { id: 'henley', name: 'grey henley' },
+  { id: 'cocoa', name: 'cocoa knit' },
+  { id: 'polo', name: 'black polo' },
+];
+const LOOK = Object.fromEntries(LOOKS.map(l => [l.id, l]));
 
-function Doll({ fit, cls = '' }) {
-  const worn = Object.values(fit).map(id => ITEM[id]).filter(Boolean).sort((a, b) => SLOT[a.slot].z - SLOT[b.slot].z);
-  return html`
-    <div class=${'doll ' + cls + (fit.shoes ? ' shod' : '')} role="img"
-      aria-label=${'him wearing ' + (worn.map(i => NAMES[i.id]).join(', ') || 'nothing picked yet')}>
-      <img class="body" src=${fit.pants ? 'img/body-legless.webp' : 'img/body.webp'} alt="" draggable="false" />
-      ${worn.map(i => html`<img key=${i.id} class="layer" src=${'img/' + i.id + '.webp'} alt="" draggable="false"
-        style=${{ left: i.l + '%', top: i.t + '%', width: i.w + '%', height: i.h ? i.h + '%' : 'auto', zIndex: SLOT[i.slot].z }} />`)}
-    </div>`;
-}
+const Doll = ({ look, cls = '' }) => html`
+  <div class=${'doll ' + cls} role="img" aria-label=${'him in the ' + (LOOK[look] || LOOKS[0]).name + ' look'}>
+    <img key=${look} src=${'looks/' + (LOOK[look] ? look : LOOKS[0].id) + '.webp'} alt="" draggable="false" />
+  </div>`;
 
-function Picker({ fit, setFit, onSelect, onCancel, first }) {
-  const [tab, setTab] = useState('top');
-  const list = W.items.filter(i => i.slot === tab);
-  const toggle = id => setFit(f => { const n = { ...f }; if (n[tab] === id) delete n[tab]; else n[tab] = id; return n; });
-  const random = () => {
-    const pick = s => { const l = W.items.filter(i => i.slot === s); return l[Math.floor(Math.random() * l.length)].id; };
-    const n = { top: pick('top'), pants: pick('pants'), shoes: pick('shoes') };
-    if (Math.random() < .5) n.outer = pick('outer');
-    ['neck', 'head', 'eyes', 'bag'].forEach(s => { if (Math.random() < .3) n[s] = pick(s); });
-    setFit(n);
-  };
+function Picker({ look, setLook, onSelect, onCancel, first }) {
+  const i = Math.max(0, LOOKS.findIndex(l => l.id === look));
+  const step = k => setLook(LOOKS[(i + k + LOOKS.length) % LOOKS.length].id);
   return html`
     <div class="picker">
-      <div class="stage"><${Doll} fit=${fit} /></div>
-      <div class="closet">
-        <div class="tabs" role="tablist" aria-label="clothes">
-          ${TABS.map(s => html`<button key=${s} role="tab" aria-selected=${tab === s} class=${'tab' + (tab === s ? ' on' : '') + (fit[s] ? ' has' : '')}
-            onClick=${() => setTab(s)}>${SLOT[s].label}</button>`)}
-        </div>
-        <div class="thumbs">
-          ${list.map(i => html`<button key=${i.id} class=${'thumb' + (fit[tab] === i.id ? ' on' : '')} aria-pressed=${fit[tab] === i.id}
-            title=${NAMES[i.id]} onClick=${() => toggle(i.id)}>
-            <img src=${'thumb/' + i.id + '.webp'} alt=${NAMES[i.id]} draggable="false" />
-          </button>`)}
-        </div>
-        <p class="hint">${fit[tab] ? 'tap it again to take it off' : 'tap a piece to dress him'}</p>
+      <div class="thumbs" role="listbox" aria-label="his looks">
+        ${LOOKS.map(l => html`<button key=${l.id} role="option" aria-selected=${look === l.id} class=${'thumb' + (look === l.id ? ' on' : '')}
+          onClick=${() => setLook(l.id)}><img src=${'looks/' + l.id + '-t.webp'} alt=${l.name} draggable="false" /></button>`)}
+      </div>
+      <div class="stage">
+        <button class="arrow l" aria-label="previous look" onClick=${() => step(-1)}>‹</button>
+        <${Doll} look=${look} />
+        <button class="arrow r" aria-label="next look" onClick=${() => step(1)}>›</button>
+        <span class="look-name">${LOOK[look] ? LOOK[look].name : ''} · ${i + 1}/${LOOKS.length}</span>
       </div>
       <div class="actions">
-        <button class="btn" onClick=${first ? random : onCancel}>${first ? 'Random' : 'Cancel'}</button>
-        <button class="btn" onClick=${() => setFit({})}>Clear</button>
+        <button class="btn" onClick=${() => step(-1)}>‹ Back</button>
         <button class="btn pink" onClick=${onSelect}>Select ♡</button>
+        ${first ? null : html`<button class="btn" onClick=${onCancel}>Cancel</button>`}
       </div>
     </div>`;
 }
@@ -190,7 +165,7 @@ function Win({ id, title, z, pos: rawPos, onFocus, onClose, onMove, children, cl
     </section>`;
 }
 
-function CounterApp({ now, start, fit }) {
+function CounterApp({ now, start, look }) {
   const t = elapsed(startMs(start), now);
   const occ = occasion(start, now);
   const nm = nextMonthsary(start, now);
@@ -199,7 +174,7 @@ function CounterApp({ now, start, fit }) {
     <div class="counter">
       ${occ && html`<p class="pill" role="status">${occ.text} <${Heart} /></p>`}
       <div class="ct-grid">
-        <div class="mini-doll"><${Doll} fit=${fit} /></div>
+        <div class="mini-doll"><${Doll} look=${look} /></div>
         <div>
           <p class="cap">a little love, counted in seconds.</p>
           <div class="units">${units.map(([l, v]) => html`<div key=${l} class=${'u' + (l === 'secs' ? ' sec' : '')}><b>${v}</b><small>${l}</small></div>`)}</div>
@@ -332,7 +307,7 @@ const APPS = {
   chat: { title: 'messages', w: 380 },
   notes: { title: '- notepad -', w: 200 },
   music: { title: '- Y2K player -', w: 300 },
-  closet: { title: 'Pick his outfit!', w: 640 },
+  closet: { title: 'Pick his outfit!', w: 560 },
 };
 function defaultPos(id) {
   const vw = innerWidth, vh = innerHeight, mob = vw < 700;
@@ -360,7 +335,7 @@ function Clock() {
 
 function App() {
   const now = useNow();
-  const [fit, setFit] = useState(() => store.get('outfit', DEFAULT_FIT));
+  const [look, setLook] = useState(() => { const v = store.get('look', 'blue'); return LOOK[v] ? v : 'blue'; });
   const [start, setStartRaw] = useState(() => store.get('start', '2021-05-03'));
   const setStart = s => { setStartRaw(s); store.set('start', s); };
   const [wins, setWins] = useState([{ id: 'closet', pos: defaultPos('closet') }]);
@@ -375,7 +350,7 @@ function App() {
     a.addEventListener('play', on); a.addEventListener('pause', off);
     return () => { a.removeEventListener('play', on); a.removeEventListener('pause', off); };
   }, []);
-  useEffect(() => { store.set('outfit', fit); }, [fit]);
+  useEffect(() => { store.set('look', look); }, [look]);
   const [, setVw] = useState(0);
   useEffect(() => { const r = () => setVw(innerWidth); addEventListener('resize', r); return () => removeEventListener('resize', r); }, []);
 
@@ -429,12 +404,12 @@ function App() {
     { id: 'music', label: 'Music', kind: 'folder', side: 'r' },
   ];
   const body = id => ({
-    counter: html`<${CounterApp} now=${now} start=${start} fit=${fit} />`,
+    counter: html`<${CounterApp} now=${now} start=${start} look=${look} />`,
     date: html`<${DateApp} start=${start} setStart=${setStart} onDone=${() => { close('date'); open('counter'); }} />`,
     chat: html`<${ChatApp} start=${start} />`,
     notes: html`<${NotesApp} start=${start} />`,
     music: html`<${MusicApp} audio=${audio.current} playing=${playing} />`,
-    closet: html`<${Picker} fit=${fit} setFit=${setFit} first=${!booted} onSelect=${select} onCancel=${() => close('closet')} />`,
+    closet: html`<${Picker} look=${look} setLook=${setLook} first=${!booted} onSelect=${select} onCancel=${() => close('closet')} />`,
   }[id]);
 
   return html`
