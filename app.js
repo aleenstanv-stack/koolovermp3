@@ -88,9 +88,9 @@ function Doll({ fit, cls = '' }) {
   return html`
     <div class=${'doll ' + cls + (fit.shoes ? ' shod' : '')} role="img"
       aria-label=${'him wearing ' + (worn.map(i => NAMES[i.id]).join(', ') || 'nothing picked yet')}>
-      <img class="body" src="img/body.webp" alt="" draggable="false" />
+      <img class="body" src=${fit.pants ? 'img/body-legless.webp' : 'img/body.webp'} alt="" draggable="false" />
       ${worn.map(i => html`<img key=${i.id} class="layer" src=${'img/' + i.id + '.webp'} alt="" draggable="false"
-        style=${{ left: i.l + '%', top: i.t + '%', width: i.w + '%', zIndex: SLOT[i.slot].z }} />`)}
+        style=${{ left: i.l + '%', top: i.t + '%', width: i.w + '%', height: i.h ? i.h + '%' : 'auto', zIndex: SLOT[i.slot].z }} />`)}
     </div>`;
 }
 
