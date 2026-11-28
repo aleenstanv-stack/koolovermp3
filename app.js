@@ -66,13 +66,20 @@ function useNow() {
 
 /* ── looks ─────────────────────────────────────────────── */
 const LOOKS = [
-  { id: 'blue', name: 'blue shirt' },
-  { id: 'camel', name: 'camel coat' },
-  { id: 'mocha', name: 'mocha coat' },
-  { id: 'noir', name: 'all black' },
-  { id: 'henley', name: 'grey henley' },
-  { id: 'cocoa', name: 'cocoa knit' },
-  { id: 'polo', name: 'black polo' },
+  { id: 'blue', name: 'blue shirt', vibe: 'soft office crush',
+    pieces: ['light blue fitted shirt, sleeves rolled up', 'black pleated wide-leg trousers', 'black leather belt, silver buckle', 'chunky black leather shoes', 'silver pendant necklace + chain bracelet'] },
+  { id: 'camel', name: 'camel coat', vibe: 'winter gallery date',
+    pieces: ['long camel wool coat, peak lapels', 'black ribbed turtleneck', 'black straight trousers', 'black leather belt', 'polished black derbies', 'silver watch'] },
+  { id: 'mocha', name: 'mocha coat', vibe: 'cosy café afternoon',
+    pieces: ['long mocha double-breasted coat', 'cream turtleneck', 'dark brown pleated wide trousers', 'brown leather shoulder bag', 'brown leather shoes', 'tiny stud earring'] },
+  { id: 'noir', name: 'all black', vibe: 'quiet and dangerous',
+    pieces: ['oversized black blazer', 'black turtleneck', 'black pleated wide trousers', 'black leather loafers', 'silver watch', 'tiny stud earring'] },
+  { id: 'henley', name: 'grey henley', vibe: 'easy sunday',
+    pieces: ['charcoal fitted henley, long sleeves', 'black pleated wide trousers', 'black leather belt', 'black leather loafers'] },
+  { id: 'cocoa', name: 'cocoa knit', vibe: 'autumn walk',
+    pieces: ['brown ribbed henley', 'cream cable knit over the shoulders', 'dark brown corduroy trousers', 'brown leather belt', 'burgundy loafers', 'silver watch'] },
+  { id: 'polo', name: 'black polo', vibe: 'old money evening',
+    pieces: ['black ribbed knit polo', 'charcoal pinstripe pleated trousers', 'brown leather shoulder bag', 'black leather belt', 'burgundy loafers', 'silver necklace + watch'] },
 ];
 const LOOK = Object.fromEntries(LOOKS.map(l => [l.id, l]));
 
@@ -80,6 +87,28 @@ const Doll = ({ look, cls = '' }) => html`
   <div class=${'doll ' + cls} role="img" aria-label=${'him in the ' + (LOOK[look] || LOOKS[0]).name + ' look'}>
     <img key=${look} src=${'looks/' + (LOOK[look] ? look : LOOKS[0].id) + '.webp'} alt="" draggable="false" />
   </div>`;
+
+function Details({ look }) {
+  const L = LOOK[look] || LOOKS[0];
+  const full = [L.vibe, ...L.pieces];
+  const total = full.reduce((n, t) => n + t.length, 0);
+  const [n, setN] = useState(reduceMotion() ? total : 0);
+  useEffect(() => {
+    if (reduceMotion()) { setN(total); return; }
+    setN(0);
+    const id = setInterval(() => setN(k => { if (k >= total) { clearInterval(id); return k; } return k + 2; }), 22);
+    return () => clearInterval(id);
+  }, [look]);
+  let left = n;
+  const cut = t => { const v = t.slice(0, Math.max(0, left)); left -= t.length; return v; };
+  const vibe = cut(full[0]);
+  return html`
+    <aside class="details" aria-live="polite" aria-label=${L.name + ' details'}>
+      <p class="d-name">${L.name}</p>
+      <p class="d-vibe">${vibe}${n < full[0].length ? html`<i class="caret"></i>` : null}</p>
+      <ul>${L.pieces.map((p, i) => { const t = cut(p); return t ? html`<li key=${i}>${t}${t.length < p.length ? html`<i class="caret"></i>` : null}</li>` : null; })}</ul>
+    </aside>`;
+}
 
 function Picker({ look, setLook, onSelect, onCancel, first }) {
   const i = Math.max(0, LOOKS.findIndex(l => l.id === look));
@@ -96,6 +125,7 @@ function Picker({ look, setLook, onSelect, onCancel, first }) {
         <button class="arrow r" aria-label="next look" onClick=${() => step(1)}>›</button>
         <span class="look-name">${LOOK[look] ? LOOK[look].name : ''} · ${i + 1}/${LOOKS.length}</span>
       </div>
+      <${Details} look=${look} />
       <div class="actions">
         <button class="btn" onClick=${() => step(-1)}>‹ Back</button>
         <button class="btn pink" onClick=${onSelect}>Select ♡</button>
@@ -307,7 +337,7 @@ const APPS = {
   chat: { title: 'messages', w: 380 },
   notes: { title: '- notepad -', w: 200 },
   music: { title: '- Y2K player -', w: 300 },
-  closet: { title: 'Pick his outfit!', w: 560 },
+  closet: { title: 'Pick his outfit!', w: 820 },
 };
 function defaultPos(id) {
   const vw = innerWidth, vh = innerHeight, mob = vw < 700;
